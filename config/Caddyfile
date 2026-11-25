@@ -1,0 +1,11 @@
+{
+	# Required when serving by IP from inside Docker: clients send no SNI for
+	# an IP address and the container sees its own Docker address, so without
+	# this Caddy picks no certificate and replies "tlsv1 alert internal error".
+	default_sni {$SERVER_IP}
+}
+
+{$SERVER_IP} {
+	tls internal
+	reverse_proxy vaultwarden:80
+}

@@ -1,0 +1,38 @@
+# Vaultwarden behind Caddy with a local CA (tls internal). LAN only.
+# All values come from .env in the same directory. Do not rename the
+# containers: scripts refer to them as "vaultwarden" and "caddy".
+services:
+  vaultwarden:
+    image: vaultwarden/server:${VW_VERSION:-latest}
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://${SERVER_IP:?set SERVER_IP in .env}"
+      SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED:-false}"
+    volumes:
+      - ./vw-data:/data
+    networks:
+      - vaultnet
+    # No "ports" on purpose: reachable only through Caddy.
+
+  caddy:
+    image: caddy:${CADDY_VERSION:-2}
+    container_name: caddy
+    restart: unless-stopped
+    environment:
+      SERVER_IP: "${SERVER_IP:?set SERVER_IP in .env}"
+    ports:
+      # Bound to the LAN IP only.
+      - "${SERVER_IP}:80:80"
+      - "${SERVER_IP}:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
+    depends_on:
+      - vaultwarden
+    networks:
+      - vaultnet
+
+networks:
+  vaultnet:

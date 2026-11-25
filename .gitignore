@@ -1,0 +1,23 @@
+# Private operator data: never commit
+local/
+CLAUDE.local.md
+.env
+
+# Secrets, databases, backups: never commit
+*.key
+*.pem
+*.asc
+*.gpg
+*.crt
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.json.bak
+vw-data/
+vw-data.*/
+caddy-data/
+caddy-config/
+migration/
+vw-backup-*
+
+.claude/settings.local.json

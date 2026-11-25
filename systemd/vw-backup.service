@@ -1,0 +1,12 @@
+[Unit]
+Description=Encrypted Vaultwarden backup
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+@REQUIRES_MOUNTS@
+
+[Service]
+Type=oneshot
+# gpg (keyring) and rclone (config) look in $HOME, which systemd does not set for root
+Environment=HOME=/root
+ExecStart=@INSTALL_DIR@/vw-backup.sh
