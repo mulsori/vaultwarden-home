@@ -45,6 +45,8 @@ Ask (skip what does not apply):
     after every power cut someone must type the passphrase at the server.
   - No encryption: boots by itself after a power cut; anyone with the disk can read the data
     files (the vault items themselves are still end-to-end encrypted by Bitwarden clients).
+- **Will the server run without a monitor?** (only if encrypting) yes → plan remote unlock
+  over SSH (Phase 3b); no → the passphrase is typed at the server after every reboot.
 - **Management**: plain Docker Compose *(recommended)* / with 1Panel web panel (`docs/1PANEL.md`).
 - **Server IP**: propose a free address in their subnet, outside the DHCP range if they know
   it; check from computer A that it does not answer `ping`. Then ask: static IP on the server
@@ -82,6 +84,15 @@ Branch on hardware:
    (netplan) or Raspberry Pi OS (NetworkManager) prefer a DHCP reservation, or write the
    config for that system and explain it. Reboot happens at the console if LUKS is used.
 4. `scripts/bootstrap.sh`. ✅ ends with `OK: Vaultwarden is up` + CA fingerprint → STATE.md.
+
+## Phase 3b — Remote unlock (headless + encrypted only)
+Follow `docs/REMOTE-UNLOCK.md` step by step while the monitor is still attached: BIOS
+power-on after power loss, `dropbear-initramfs`, keys (only the user's own computers' keys,
+never keys generated on the server), boot network config, rebuild, check, then a test reboot.
+The user types the passphrase **in their own terminal** (`ssh -p 2222 root@SERVER_IP`), never
+through you. Record the dropbear host key fingerprint in `local/STATE.md`. Ask which other
+computers/phones should be able to unlock and add their **public** keys ("Adding another
+computer's key later").
 
 ## Phase 4 — Trust, account, lock down
 1. Trust the CA on computer A (`docs/CLIENTS.md`). Copy `vaultwarden-root.crt` with `scp`,
@@ -133,5 +144,5 @@ done by the user in Settings.
 ## Phase 8 — Wrap up
 Summarise in `local/STATE.md`: addresses, choices, fingerprints, backup destinations, what is
 left (old server decommission only on the user's explicit decision). Tell the user the 3
-things they must remember: disk passphrase (if LUKS), where the GPG private key is, the
+things they must remember: disk passphrase (if LUKS) and how to unlock remotely (if set up), where the GPG private key is, the
 monthly check from `docs/MAINTENANCE.md`.

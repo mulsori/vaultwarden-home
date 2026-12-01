@@ -53,7 +53,8 @@ sysadmin. The vault will hold all their passwords: safety beats speed.
 - `scripts/set-static-ip.sh`, `scripts/setup-backup.sh`, `scripts/vw-backup.sh` (USB/disk/NAS
   folder and/or any rclone remote), `systemd/`.
 - `.claude/skills/setup-vaultwarden/`: the interactive setup flow.
-- `docs/`: INSTALL, CLIENTS, BACKUP-RESTORE, MIGRATION, 1PANEL, MAINTENANCE, TROUBLESHOOTING.
+- `docs/`: INSTALL, CLIENTS, BACKUP-RESTORE, MIGRATION, REMOTE-UNLOCK, 1PANEL, MAINTENANCE,
+  TROUBLESHOOTING.
 
 When you learn a new pitfall that would affect other users, propose adding it to
 `docs/TROUBLESHOOTING.md` (generic wording, no personal IPs or fingerprints).

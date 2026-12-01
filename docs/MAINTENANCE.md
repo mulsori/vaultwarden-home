@@ -13,8 +13,8 @@ Expected: both containers `Up` (vaultwarden `healthy`), `HTTP/2 200`, a next tim
 an `OK local`/`OK remote` line from the last day.
 
 ## Debian updates
-Do them when you are **at the server**, because a kernel update needs a reboot and the reboot
-needs the LUKS passphrase at the console.
+A kernel update needs a reboot, and with disk encryption the reboot needs the passphrase:
+either at the server, or over SSH if you set up `docs/REMOTE-UNLOCK.md`.
 ```bash
 apt update && apt upgrade
 [ -f /var/run/reboot-required ] && echo "reboot needed"
@@ -40,5 +40,8 @@ Caddy's local root CA is valid for about 10 years; the server certificate renews
 
 ## Power loss
 After a power cut the server stops at the LUKS prompt until someone types the passphrase.
-Clients keep working offline with their cached vault, but cannot sync. Remote unlock
-(e.g. `dropbear-initramfs`) is possible but out of scope here.
+Clients keep working offline with their cached vault, but cannot sync. With remote unlock
+(`docs/REMOTE-UNLOCK.md`): `ssh -p 2222 root@SERVER_IP`, then the passphrase.
+
+After a kernel update `update-initramfs` runs automatically and keeps dropbear, its keys and
+the network settings. Check once in a while that unlocking still works (after a planned reboot).

@@ -34,7 +34,8 @@ F10. If the stick is not listed, allow USB boot in the BIOS setup. The install e
 server's whole disk.
 
 **Disk encryption** is on by default: a stolen server is useless, but after every power cut
-someone must type the passphrase at the server. To install without it, add
+someone must type the passphrase. For a server without a monitor you can type it over SSH
+instead (`docs/REMOTE-UNLOCK.md`, after §3). To install without encryption, add
 `--no-encryption` to the command in §1.
 
 ## 1. Install Debian (unattended)
@@ -92,6 +93,9 @@ Choose one:
   Reboot **at the console** (`systemctl reboot`) and type the LUKS passphrase.
 
 ✅ Check: 🖥️ `ssh root@SERVER_IP` works. 🗄️ `ping -c2 deb.debian.org` works.
+
+**Headless server with disk encryption?** Set up remote unlock now, while the monitor is still
+attached: `docs/REMOTE-UNLOCK.md`.
 
 ## 4. Deploy Vaultwarden
 

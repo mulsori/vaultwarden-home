@@ -32,6 +32,24 @@ same Docker network (`vaultnet`). Check `docker inspect` of both containers.
 **`curl -k` works but `--cacert` fails.** You are testing against a different CA than the one
 you copied (e.g. `caddy-data` was recreated). Copy `root.crt` again and re-check fingerprints.
 
+## Remote unlock (dropbear)
+
+**`ssh -p 2222` times out.** The initramfs has no network. Check at the console (the boot
+messages show `IP-Config:` lines): wrong interface name or IP in
+`/etc/initramfs-tools/conf.d/dropbear-ip`, or the network driver is missing from the initramfs
+(step 5 of `docs/REMOTE-UNLOCK.md`). Fix, `update-initramfs -u -k all`, reboot.
+
+**`Permission denied (publickey)`.** Your key is not in `/etc/dropbear/initramfs/authorized_keys`,
+or you changed that file without running `update-initramfs -u -k all` afterwards.
+
+**`WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED` on port 2222.** Expected only if you
+reinstalled the server or regenerated the dropbear keys. Verify the new fingerprint at the
+console (`ssh-keygen -lf /etc/dropbear/initramfs/dropbear_ed25519_host_key.pub`), then
+`ssh-keygen -R "[SERVER_IP]:2222"`. If you changed nothing, do not connect: someone may have
+tampered with the server.
+
+**The server is off after a power cut.** Set "After Power Loss = On" in the BIOS.
+
 ## Clients
 
 **Browser still shows `ERR_CERT_AUTHORITY_INVALID` after installing the CA.** Browsers read

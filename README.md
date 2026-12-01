@@ -2,7 +2,8 @@
 
 Turn a spare machine into your own password server:
 [Vaultwarden](https://github.com/dani-garcia/vaultwarden) with HTTPS, LAN only,
-optional full-disk encryption, and daily encrypted backups wherever you want them.
+optional full-disk encryption (unlockable over SSH, so the box can live without a monitor),
+and daily encrypted backups wherever you want them.
 
 You don't need to be a sysadmin. [Claude Code](https://claude.com/claude-code) runs on your
 computer, asks you what you want, and guides you through the rest step by step.
